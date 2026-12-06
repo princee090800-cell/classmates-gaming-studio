@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { @apply bg-warmwhite text-navy font-body antialiased; overflow-x: hidden; }
+::selection { background: #727d58; color: #fdfcfa; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #18283d; outline-offset: 3px;
+}
+img { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.hero-display { font-family: var(--font-display), sans-serif; letter-spacing: -0.01em; line-height: 0.88; text-transform: uppercase; }
+.eyebrow { font-family: var(--font-mono), monospace; letter-spacing: 0.28em; text-transform: uppercase; font-size: 0.68rem; }
+.display { font-family: var(--font-display), sans-serif; text-transform: uppercase; line-height: 0.95; }
+
+/* Masked headline reveal */
+@keyframes maskUp { from { transform: translateY(110%); } to { transform: translateY(0); } }
+.mask-line { display: block; overflow: hidden; }
+.mask-line > span { display: block; animation: maskUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.mask-line:nth-child(2) > span { animation-delay: 0.12s; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-up-d1 { animation-delay: 0.25s; }
+.fade-up-d2 { animation-delay: 0.45s; }
+.fade-up-d3 { animation-delay: 0.65s; }
+
+@keyframes heroImgIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+.hero-img-in { animation: heroImgIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes introOut { to { opacity: 0; visibility: hidden; } }
+.press-start { animation: introOut 0.4s ease 0.9s both; }
+
+@keyframes blinkCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.blink { animation: blinkCaret 1s step-end infinite; }
+
+@keyframes scrollHint { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+.scroll-hint { animation: scrollHint 2s ease-in-out infinite; }
+
+@keyframes drawLine { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+.draw-line { stroke-dasharray: 400; animation: drawLine 1.6s ease 0.8s both; }
+
+/* Pixel pattern utility */
+.pixel-bg {
+  background-image:
+    linear-gradient(45deg, rgba(24,40,61,0.10) 25%, transparent 25%, transparent 75%, rgba(24,40,61,0.10) 75%),
+    linear-gradient(45deg, rgba(24,40,61,0.10) 25%, transparent 25%, transparent 75%, rgba(24,40,61,0.10) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+.ticket-edge {
+  --notch: radial-gradient(circle at 0 50%, transparent 10px, #fdfcfa 10.5px);
+  background: #fdfcfa;
+}
