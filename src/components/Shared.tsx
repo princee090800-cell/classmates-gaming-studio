@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -61,8 +62,8 @@ export function FinalCta() {
           <h2 className="display mt-4 text-[clamp(3rem,9vw,7rem)] font-semibold text-warmwhite">Ready, Player?</h2>
           <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-warmwhite/75">Choose your session. Bring your friends. Get your game on.</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/booking" className="inline-flex items-center gap-2 rounded-sm bg-warmwhite px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy transition-colors hover:bg-sage">Book Your Session <span aria-hidden="true">→</span></a>
-            <a href="/contact" className="inline-flex items-center gap-2 rounded-sm border border-warmwhite/40 px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-warmwhite/10">Contact the Studio</a>
+            <Link href="/booking" className="inline-flex items-center gap-2 rounded-sm bg-warmwhite px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy transition-colors hover:bg-sage">Book Your Session <span aria-hidden="true">→</span></Link>
+            <Link href="/contact" className="inline-flex items-center gap-2 rounded-sm border border-warmwhite/40 px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-warmwhite/10">Contact the Studio</Link>
           </div>
         </Reveal>
       </div>

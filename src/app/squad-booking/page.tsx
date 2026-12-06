@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import BookingFlow from "@/components/BookingFlow";
 import { SectionHeading } from "@/components/Shared";
 
@@ -12,7 +13,7 @@ export default function SquadBookingPage() {
         <BookingFlow squad />
       </div>
       <p className="mt-6 text-xs leading-relaxed text-navy/55">
-        Group availability and adjacent seating are not guaranteed by this form — the studio confirms them when they reply. See the <a href="/privacy" className="underline underline-offset-4">Privacy Policy</a>.
+        Group availability and adjacent seating are not guaranteed by this form — the studio confirms them when they reply. See the <Link href="/privacy" className="underline underline-offset-4">Privacy Policy</Link>.
       </p>
     </section>
   );

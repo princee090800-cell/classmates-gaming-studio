@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import BookingFlow from "@/components/BookingFlow";
 import { SectionHeading } from "@/components/Shared";
 import { business } from "@/config/business";
@@ -14,7 +15,7 @@ export default function BookingPage() {
         <BookingFlow />
       </div>
       <p className="mt-6 text-xs leading-relaxed text-navy/55">
-        No account is created and no payment is collected here. Your details go only into the WhatsApp message you choose to send to {business.phoneDisplay}. See the <a href="/privacy" className="underline underline-offset-4">Privacy Policy</a>.
+        No account is created and no payment is collected here. Your details go only into the WhatsApp message you choose to send to {business.phoneDisplay}. See the <Link href="/privacy" className="underline underline-offset-4">Privacy Policy</Link>.
       </p>
     </section>
   );
